@@ -57,3 +57,6 @@ DEFAULT_UNCERTAINTY_MARGIN = 0.15
 # Данные/data_clean.csv использует ';' — перепроверить на официальном тестовом файле
 # перед финальной сборкой (может отличаться).
 DATA_CSV_SEP = ";"
+
+# --- Артефакт обученного скоринга (scoring.py) ---
+SCORING_ARTIFACT_PATH = "artifacts/scoring_model.joblib"
