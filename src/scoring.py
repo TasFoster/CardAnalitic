@@ -132,13 +132,19 @@ class CategoryScorer:
             y = df[COL_LABEL].to_numpy()[idx].astype(int)
             X = np.stack([_feature_vector(embeddings[i], rule_features[i], rule_keys) for i in idx])
 
-            X_train, X_val, y_train, y_val = train_test_split(
-                X, y, test_size=0.2, random_state=42, stratify=y
-            )
-
-            clf = HistGradientBoostingClassifier(random_state=42)
-            clf.fit(X_train, y_train, sample_weight=compute_sample_weight("balanced", y_train))
-            threshold = _tune_threshold(clf.predict_proba(X_val)[:, 1], y_val)
+            try:
+                X_train, X_val, y_train, y_val = train_test_split(
+                    X, y, test_size=0.2, random_state=42, stratify=y
+                )
+                clf = HistGradientBoostingClassifier(random_state=42)
+                clf.fit(X_train, y_train, sample_weight=compute_sample_weight("balanced", y_train))
+                threshold = _tune_threshold(clf.predict_proba(X_val)[:, 1], y_val)
+            except ValueError:
+                # Минорный класс представлен < 2 примерами — стратифицированный сплит невозможен.
+                # Типично для маленьких dev-сэмплов (см. Разделение работы между разработчиками.md);
+                # на полном датасете обеих категорий такого не случается. Порог по умолчанию 0.5,
+                # без переоценки на тех же данных, чтобы не переобучить порог.
+                threshold = 0.5
 
             clf_final = HistGradientBoostingClassifier(random_state=42)
             clf_final.fit(X, y, sample_weight=compute_sample_weight("balanced", y))
