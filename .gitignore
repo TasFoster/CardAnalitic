@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Обученные артефакты (тяжёлые бинарники — не коммитим)
+artifacts/*.joblib
+artifacts/*.pkl
+artifacts/*.npy
+artifacts/*.parquet
+
+# Локальные данные/картинки для отладки — реальные данные лежат в ../Данные/, не здесь
+/data/
+/images/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

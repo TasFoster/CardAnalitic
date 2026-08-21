@@ -1,0 +1,10 @@
+# Базовые зависимости решения. Версии не зафиксированы намеренно —
+# сверить с offline Docker-образом конкурса перед сборкой финального образа.
+pandas
+numpy
+scikit-learn
+joblib
+torch
+transformers
+accelerate
+pillow
