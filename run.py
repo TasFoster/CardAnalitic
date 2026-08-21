@@ -11,8 +11,8 @@ from src.postprocess import finalize_results
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Product quality predictor submit pipeline")
-    parser.add_argument("--test_data_path", type=str, required=True)
-    parser.add_argument("--output_path", type=str, required=True)
+    parser.add_argument("--test_data_path", "-i", type=str, required=True)
+    parser.add_argument("--output_path", "-o", type=str, required=True)
     args = parser.parse_args()
 
     shared_models_dir = get_shared_models_dir()
